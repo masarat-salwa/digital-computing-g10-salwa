@@ -31,7 +31,7 @@ function renderHome(){
    '<section class="band band-cream"><div class="in">'+H.kick("كل ما تحتاجه")+H.h2('أدوات <span class="acc">التعلم</span>')+'<div class="home-tiles">'+
    [["#lessons","📘","الدروس",DC.lessons.length+" درساً سردياً"],["#lab","🧪","المختبر الافتراضي","8 أدوات ومحاكيات"],["#games","🎮","الألعاب","مطابقة · سحب وإفلات · ذاكرة · صح وخطأ"],["#bank","❓","بنك الأسئلة",nB+" سؤالاً من الكتاب"],["#glossary","🔤","المفردات والمصطلحات",nG+" مصطلحاً"],["#summaries","📝","الملخصات","ملخص لكل درس"],["#plan","🗓️","خطة توزيع المنهج","2026 – 2027"],["#book","📖","الكتاب","164 صفحة"]].map(function(t,i){return '<a class="htile rv" style="transition-delay:'+(i*70)+'ms" href="'+t[0]+'"><span class="ic">'+t[1]+'</span><b>'+t[2]+'</b><span>'+t[3]+'</span></a>';}).join("")+'</div></div></section>'+
    '<section class="band band-dark"><div class="in">'+H.kick("الاعتمادات")+H.h2('فريق <span class="acc">العمل</span>')+'<div class="credits">'+
-   '<div class="rv"><small>المدرسة</small><b>ثانوية سلوى — نظام المسارات</b><br>منطقة حولي التعليمية</div><div class="rv"><small>بإشراف</small><b>إدارة المدرسة</b></div><div class="rv"><small>القسم</small><b>قسم الحوسبة الرقمية</b></div><div class="rv"><small>إعداد</small><b>أ. بروج م. شعيب</b></div></div>'+
+   '<div class="rv"><small>المدرسة</small><b>ثانوية سلوى — نظام المسارات</b><br>منطقة حولي التعليمية</div><div class="rv"><small>الإدارة</small><b>المديرة: أ. شريفة الصقر</b></div><div class="rv"><small>القسم</small><b>قسم الحوسبة الرقمية</b></div><div class="rv"><small>إعداد</small><b>أ. بروج م. شعيب</b></div></div>'+
    '<p class="endnote" style="color:#a5f3fc">المحتوى من كتاب «الحوسبة الرقمية – مقرر DC101» – وزارة التربية، دولة الكويت، الطبعة الثالثة 2026/2027م.</p></div></section></div>';
   mountMotion();
 }
