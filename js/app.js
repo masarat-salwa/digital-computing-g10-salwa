@@ -1,4 +1,4 @@
-/* الحوسبة الرقمية CS101 — الموجّه والصفحات والألعاب والمختبر (يعمل دون اتصال عبر file://) */
+/* الحوسبة الرقمية DC101 — الموجّه والصفحات والألعاب والمختبر (يعمل دون اتصال عبر file://) */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
@@ -23,7 +23,7 @@ function renderHome(){
   renderNav("home");
   var nB=DC.bank.length,nG=DC.glossary.length;
   app().innerHTML='<div class="ff home"><div class="ff-progress"><i></i></div><section class="home-hero"><span class="orb" data-p="-.15" style="width:260px;height:260px;background:radial-gradient(circle,#22d3ee55,transparent 70%);top:-60px;right:30%"></span><span class="orb" data-p=".2" style="width:340px;height:340px;background:radial-gradient(circle,#0e4d9233,transparent 70%);bottom:-120px;left:-60px"></span>'+
-   '<div><div class="kick">CS101 · الصف العاشر · نظام المسارات</div><h1>الحوسبة <span class="acc" style="color:var(--cyan)">الرقمية 1</span></h1><p class="sub">الأمن السيبراني وبرمجة Python والمنتجات الرقمية — دروس سردية تتحرك بالتمرير، ومختبر افتراضي، وألعاب، وبنك أسئلة، تعمل كلها دون اتصال.</p><p class="meta">ثانوية سلوى — نظام المسارات · منطقة حولي التعليمية</p><div class="actions"><a class="btn" href="#lessons">ابدأ الدروس</a><a class="btn ghost" href="#lab">المختبر الافتراضي</a><a class="btn ghost" href="#games">الألعاب</a></div></div>'+
+   '<div><div class="kick">DC101 · الصف العاشر · نظام المسارات</div><h1>الحوسبة <span class="acc" style="color:var(--cyan)">الرقمية 1</span></h1><p class="sub">الأمن السيبراني وبرمجة Python والمنتجات الرقمية — دروس سردية تتحرك بالتمرير، ومختبر افتراضي، وألعاب، وبنك أسئلة، تعمل كلها دون اتصال.</p><p class="meta">ثانوية سلوى — نظام المسارات · منطقة حولي التعليمية</p><div class="actions"><a class="btn" href="#lessons">ابدأ الدروس</a><a class="btn ghost" href="#lab">المختبر الافتراضي</a><a class="btn ghost" href="#games">الألعاب</a></div></div>'+
    '<div class="art" data-p=".12"><img src="assets/art/home.jpg" alt="رسم تقني مميز للحوسبة الرقمية"></div></section>'+
    H.stage("cyber",'ثلاث <span class="acc">وحدات</span>',DC.units.map(function(u){return u.title;}))+
    '<section class="band band-white"><div class="in">'+H.kick("محتوى المقرر")+H.h2('الوحدات و<span class="acc">الدروس</span>')+
@@ -32,7 +32,7 @@ function renderHome(){
    [["#lessons","📘","الدروس",DC.lessons.length+" درساً سردياً"],["#lab","🧪","المختبر الافتراضي","8 أدوات ومحاكيات"],["#games","🎮","الألعاب","مطابقة · سحب وإفلات · ذاكرة · صح وخطأ"],["#bank","❓","بنك الأسئلة",nB+" سؤالاً من الكتاب"],["#glossary","🔤","المفردات والمصطلحات",nG+" مصطلحاً"],["#summaries","📝","الملخصات","ملخص لكل درس"],["#plan","🗓️","خطة توزيع المنهج","2026 – 2027"],["#book","📖","الكتاب","164 صفحة"]].map(function(t,i){return '<a class="htile rv" style="transition-delay:'+(i*70)+'ms" href="'+t[0]+'"><span class="ic">'+t[1]+'</span><b>'+t[2]+'</b><span>'+t[3]+'</span></a>';}).join("")+'</div></div></section>'+
    '<section class="band band-dark"><div class="in">'+H.kick("الاعتمادات")+H.h2('فريق <span class="acc">العمل</span>')+'<div class="credits">'+
    '<div class="rv"><small>المدرسة</small><b>ثانوية سلوى — نظام المسارات</b><br>منطقة حولي التعليمية</div><div class="rv"><small>الإدارة</small><b>المديرة: أ. شريفة الصقر</b></div><div class="rv"><small>القسم</small><b>قسم الحوسبة الرقمية</b></div></div>'+
-   '<p class="endnote" style="color:#a5f3fc">المحتوى من كتاب «الحوسبة الرقمية – مقرر CS101» – وزارة التربية، دولة الكويت، الطبعة الثالثة 2026/2027م.</p></div></section></div>';
+   '<p class="endnote" style="color:#a5f3fc">المحتوى من كتاب «الحوسبة الرقمية – مقرر DC101» – وزارة التربية، دولة الكويت، الطبعة الثالثة 2026/2027م.</p></div></section></div>';
   mountMotion();
 }
 /* حركة الصفحات غير الدرسية (الرئيسية): rAF parallax + مسرح + قصة + ظهور */
@@ -90,7 +90,7 @@ function renderSummaries(){
 function renderPlan(){
   renderNav("plan");
   var lk=function(id,t){return id?'<a href="#lessons/'+id+'">'+t+'</a>':t;};
-  app().innerHTML='<div class="page-wrap"><div class="panel"><span class="kick">التوجيه الفني · العام الدراسي 2026/2027 · الفصل الأول</span><h1>خطة توزيع <span style="color:var(--cyan)">المنهج</span></h1><p>مادة الحوسبة الرقمية (CS101) – مجال التكنولوجيا والذكاء الاصطناعي – الصف العاشر مسارات. حصتان أسبوعياً، المجموع الكلي 24 حصة.</p>'+
+  app().innerHTML='<div class="page-wrap"><div class="panel"><span class="kick">التوجيه الفني · العام الدراسي 2026/2027 · الفصل الأول</span><h1>خطة توزيع <span style="color:var(--cyan)">المنهج</span></h1><p>مادة الحوسبة الرقمية (DC101) – مجال التكنولوجيا والذكاء الاصطناعي – الصف العاشر مسارات. حصتان أسبوعياً، المجموع الكلي 24 حصة.</p>'+
    H.table(["الأسبوع","التاريخ","الأمن السيبراني / المنتجات الرقمية","برمجة Python"],DC.plan.map(function(r){return ["<b>"+r[0]+"</b>",r[1],lk(r[4],r[2]),lk(r[5],r[3])];}),"المصدر: خطة توزيع المنهج (التكنولوجيا والذكاء الاصطناعي) 2026-2027. الخطة قابلة للتعديل بحسب المستجدات والعطل والإجازات الرسمية.")+'</div></div>';
   $$(".rv",app()).forEach(function(n){n.classList.add("on");});
 }
