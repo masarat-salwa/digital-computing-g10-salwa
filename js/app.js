@@ -23,7 +23,7 @@ function renderHome(){
   renderNav("home");
   var nB=DC.bank.length,nG=DC.glossary.length;
   app().innerHTML='<div class="ff home"><div class="ff-progress"><i></i></div><section class="home-hero"><span class="orb" data-p="-.15" style="width:260px;height:260px;background:radial-gradient(circle,#22d3ee55,transparent 70%);top:-60px;right:30%"></span><span class="orb" data-p=".2" style="width:340px;height:340px;background:radial-gradient(circle,#0e4d9233,transparent 70%);bottom:-120px;left:-60px"></span>'+
-   '<div><div class="kick">DC101 · الصف العاشر · نظام المسارات</div><h1>الحوسبة <span class="acc" style="color:var(--cyan)">الرقمية 1</span></h1><p class="sub">الأمن السيبراني وبرمجة Python والمنتجات الرقمية — دروس سردية تتحرك بالتمرير، ومختبر افتراضي، وألعاب، وبنك أسئلة، تعمل كلها دون اتصال.</p><p class="meta">ثانوية سلوى — نظام المسارات · منطقة حولي التعليمية</p><div class="actions"><a class="btn" href="#lessons">ابدأ الدروس</a><a class="btn ghost" href="#lab">المختبر الافتراضي</a><a class="btn ghost" href="#games">الألعاب</a></div></div>'+
+   '<div><div class="kick">DC101 · مرحلة تأسيسية مشتركة · نظام المسارات</div><h1>الحوسبة <span class="acc" style="color:var(--cyan)">الرقمية 1</span></h1><p class="sub">الأمن السيبراني وبرمجة Python والمنتجات الرقمية — دروس سردية تتحرك بالتمرير، ومختبر افتراضي، وألعاب، وبنك أسئلة، تعمل كلها دون اتصال.</p><p class="meta">ثانوية سلوى — نظام المسارات · منطقة حولي التعليمية</p><div class="actions"><a class="btn" href="#lessons">ابدأ الدروس</a><a class="btn ghost" href="#lab">المختبر الافتراضي</a><a class="btn ghost" href="#games">الألعاب</a></div></div>'+
    '<div class="art" data-p=".12"><img src="assets/art/home.jpg" alt="رسم تقني مميز للحوسبة الرقمية"></div></section>'+
    H.stage("cyber",'ثلاث <span class="acc">وحدات</span>',DC.units.map(function(u){return u.title;}))+
    '<section class="band band-white"><div class="in">'+H.kick("محتوى المقرر")+H.h2('الوحدات و<span class="acc">الدروس</span>')+
@@ -90,7 +90,7 @@ function renderSummaries(){
 function renderPlan(){
   renderNav("plan");
   var lk=function(id,t){return id?'<a href="#lessons/'+id+'">'+t+'</a>':t;};
-  app().innerHTML='<div class="page-wrap"><div class="panel"><span class="kick">التوجيه الفني · العام الدراسي 2026/2027 · الفصل الأول</span><h1>خطة توزيع <span style="color:var(--cyan)">المنهج</span></h1><p>مادة الحوسبة الرقمية (DC101) – مجال التكنولوجيا والذكاء الاصطناعي – الصف العاشر مسارات. حصتان أسبوعياً، المجموع الكلي 24 حصة.</p>'+
+  app().innerHTML='<div class="page-wrap"><div class="panel"><span class="kick">التوجيه الفني · العام الدراسي 2026/2027 · الفصل الأول</span><h1>خطة توزيع <span style="color:var(--cyan)">المنهج</span></h1><p>مادة الحوسبة الرقمية (DC101) – مجال التكنولوجيا والذكاء الاصطناعي – مرحلة تأسيسية مشتركة – نظام المسارات. حصتان أسبوعياً، المجموع الكلي 24 حصة.</p>'+
    H.table(["الأسبوع","التاريخ","الأمن السيبراني / المنتجات الرقمية","برمجة Python"],DC.plan.map(function(r){return ["<b>"+r[0]+"</b>",r[1],lk(r[4],r[2]),lk(r[5],r[3])];}),"المصدر: خطة توزيع المنهج (التكنولوجيا والذكاء الاصطناعي) 2026-2027. الخطة قابلة للتعديل بحسب المستجدات والعطل والإجازات الرسمية.")+'</div></div>';
   $$(".rv",app()).forEach(function(n){n.classList.add("on");});
 }
