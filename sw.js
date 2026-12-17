@@ -1,4 +1,4 @@
-const CACHE='digital-dc101-v5';
+const CACHE='digital-dc101-v6';
 const CORE=['privacy.html', 'privacy.js', './', 'assets/img/logo.png', 'css/style.css', 'fonts/Cairo.ttf', 'fonts/Changa.ttf', 'fonts/Tajawal-Bold.ttf', 'fonts/Tajawal-Medium.ttf', 'fonts/Tajawal-Regular.ttf', 'index.html', 'js/app.js', 'js/code.js', 'js/data.js', 'js/engine.js', 'js/lab.js', 'js/lessons_u1.js', 'js/lessons_u2u3.js', 'js/mobile-foot.js', 'python.html', 'css/python.css', 'js/python_data.js', 'js/python_editor.js', 'vendor/codemirror/codemirror.css', 'vendor/codemirror/codemirror.js', 'vendor/codemirror/python.js', 'vendor/skulpt/skulpt.min.js', 'vendor/skulpt/skulpt-stdlib.js'];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

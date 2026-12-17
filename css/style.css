@@ -357,3 +357,18 @@ body.board .topbar{min-height:78px}
 .btn{padding:9px 16px;font-size:14px}
 }
 @media (max-width:700px){.site-footer{flex-wrap:wrap;white-space:normal;line-height:1.5;gap:2px 8px;font-size:10.5px}.site-footer img{width:18px;height:18px}}
+
+/* Footer compact on desktop/laptop (2026-12-17): أقل حشوات حول سطر الخصوصية والتنويه */
+@media (min-width:769px){
+.site-footer{padding:6px 16px}
+.site-footer .pv-line{padding:1px 12px 1px !important;margin:2px 0 0 !important;line-height:1.5 !important}
+.site-footer .salwa-disclaimer{margin:2px auto 0 !important;padding:2px 16px 4px !important;line-height:1.55 !important}
+}
+/* phones: show principal name that was hidden by nth-of-type rule */
+@media (max-width:700px){.site-footer span:nth-of-type(3){display:inline}}
+/* 769–1279px: اترك مسافة أسفل التنويه حتى لا يغطيه زر بوابة ثانوية سلوى */
+@media (min-width:769px) and (max-width:1279px){
+.site-footer .salwa-disclaimer{padding-bottom:56px !important}
+}
+/* phones: سطر الخصوصية لم يعد آخر عنصر (التنويه تحته) فلا حاجة لحشو 62px تحته */
+@media (max-width:760px){.site-footer .pv-line{padding-bottom:6px !important}}
