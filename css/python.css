@@ -1,0 +1,123 @@
+/* محرر بايثون — بنفس عالم نوافذ الكود في الموقع (خلفية كحلية داكنة، شريط نافذة بثلاث نقاط) */
+body.py-page{height:auto;min-height:100%;display:flex;flex-direction:column}
+.py-main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:14px 18px 24px}
+.py-hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 24px;margin-bottom:16px;color:#e6f1fb;background:linear-gradient(120deg,#06264a,#0e4d92 60%,#0891b2);box-shadow:0 14px 34px rgba(6,38,74,.25)}
+.py-hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.py-hero>div{position:relative;z-index:1}
+.py-hero .kick{color:#a5f3fc;font-weight:800;font-size:.8em}
+.py-hero h1{margin:2px 0 4px;font-family:Changa,CairoV,sans-serif;font-size:1.8em;line-height:1.3}
+.py-hero h1 .acc{color:#22d3ee}
+.py-hero h1 code{font-size:.55em;background:rgba(255,255,255,.12);border:1px solid rgba(165,243,252,.4);padding:2px 10px;border-radius:8px;vertical-align:middle;font-family:Consolas,"Courier New",monospace}
+.py-hero p{margin:0;max-width:900px;font-size:.85em;opacity:.95}
+.py-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.py-side{background:#fff;border-radius:20px;box-shadow:0 10px 26px rgba(14,77,146,.10);padding:12px;border-top:5px solid var(--cyan)}
+.py-tabs{display:flex;gap:6px;background:var(--sky);border-radius:999px;padding:4px;margin-bottom:10px}
+.py-tab{flex:1;border:0;background:transparent;color:var(--cobalt);font-weight:800;border-radius:999px;padding:8px 6px;cursor:pointer;font-size:.82em;min-height:40px}
+.py-tab.active{background:linear-gradient(135deg,var(--cobalt),var(--cyan));color:#fff}
+.py-list{display:flex;flex-direction:column;gap:6px;max-height:640px;overflow:auto}
+.py-item{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:1px solid var(--line);background:#f8fbfe;border-radius:14px;padding:8px 10px;cursor:pointer;color:var(--ink);min-height:48px}
+.py-item:hover{background:var(--sky)}
+.py-item.active{background:#0b1e36;border-color:#0b1e36;color:#e2ecf8;box-shadow:0 6px 16px rgba(6,38,74,.25)}
+.py-item .n{flex:none;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--sky);color:var(--cobalt);font-weight:900;font-size:.85em}
+.py-item.active .n{background:#12345c;color:#a5f3fc}
+.py-item .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.py-item .t b{font-size:.86em}
+.py-item .t small{font-size:.7em;color:var(--muted)}
+.py-item.active .t small{color:#9fb6d1}
+.py-item .pg{flex:none;font-size:.72em;font-weight:800;color:var(--cyan);background:#e0f7fb;border-radius:999px;padding:2px 8px}
+.py-item .done{flex:none;width:18px;text-align:center;font-weight:900;color:var(--ok)}
+.py-item .done:after{content:""}
+.py-item.solved .done:after{content:"✔"}
+.py-score{margin-top:10px;text-align:center;font-weight:800;color:var(--cobalt);font-size:.82em}
+.py-work{min-width:0;display:flex;flex-direction:column;gap:12px}
+.py-task{background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 10px 26px rgba(14,77,146,.10);border-right:6px solid var(--cyan)}
+.py-task p{margin:6px 0}
+.py-task-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.py-task-h b{color:var(--cobalt);font-size:1.05em}
+.py-task-h .kind{font-size:.72em;font-weight:800;background:var(--cobalt);color:#fff;border-radius:999px;padding:2px 10px}
+.py-task-h .kind.xs{background:#7c3aed}
+.py-task-h .pg{margin-inline-start:auto;font-size:.78em;font-weight:800;color:var(--cyan);background:#e0f7fb;border-radius:999px;padding:2px 10px}
+code.inl{direction:ltr;unicode-bidi:isolate;background:#0b1e36;color:#86efac;border-radius:6px;padding:1px 8px;font-family:Consolas,"Courier New",monospace;font-size:.9em}
+.py-tests{font-size:.8em;color:var(--muted)}
+.py-qcode{direction:ltr;text-align:left;background:#0b1e36;color:#e2ecf8;border-radius:12px;padding:10px 14px;margin:8px 0;font-family:Consolas,"Courier New",monospace;font-size:.8em;line-height:1.6;overflow-x:auto}
+.py-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px}
+.py-opt{border:2px solid var(--line);background:#f8fbfe;border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;min-height:48px;font-family:Consolas,"Courier New",monospace;font-size:.9em;color:var(--ink)}
+.py-opt:hover{border-color:var(--cyan)}
+.py-opt .ltr-out{white-space:pre;display:block}
+.py-opt.right{border-color:var(--ok);background:#e8f8ef}
+.py-opt.wrong{border-color:var(--bad);background:#fdecec}
+/* نافذة المحرر */
+.py-win{direction:ltr;text-align:left;background:#0b1e36;color:#e2ecf8;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(6,38,74,.3);font-family:Consolas,"Courier New",monospace}
+.py-win .bar{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#0e2848}
+.py-win .bar i,.py-dlg-h i{width:11px;height:11px;border-radius:50%;background:#ff5f57;display:inline-block}
+.py-win .bar i:nth-child(2),.py-dlg-h i:nth-child(2){background:#febc2e}
+.py-win .bar i:nth-child(3),.py-dlg-h i:nth-child(3){background:#28c840}
+.py-win .bar .cap{flex:1;color:#a5f3fc;text-align:right;font-family:Consolas,"Courier New",monospace;font-size:.8em}
+.py-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#0a2442;border-top:1px solid #17385e;direction:rtl;font-family:CairoV,Tajawal,sans-serif}
+.tb{border:1px solid #2b4a70;border-radius:999px;background:#12345c;color:#e2ecf8;font-weight:800;padding:6px 16px;min-height:40px;cursor:pointer;font-size:.82em;font-family:CairoV,Tajawal,sans-serif}
+.tb:hover{background:#1a4576}
+.tb.run{background:#28c840;border-color:#28c840;color:#052e12}
+.tb.run:hover{background:#34d84d}
+.tb.check{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.tb:disabled{opacity:.6;cursor:default}
+.py-status{font-size:.78em;font-weight:700;color:#a5f3fc;margin-inline-start:auto}
+.py-status.ok{color:#86efac}.py-status.bad{color:#fca5a5}
+#cmHost{direction:ltr}
+#cmHost .CodeMirror{direction:ltr;text-align:left;height:auto;min-height:260px;background:#0b1e36;color:#e2ecf8;font-family:Consolas,"Courier New",monospace;font-size:17px;line-height:1.65}
+#cmHost .CodeMirror-scroll{min-height:260px;max-height:560px}
+#cmHost .CodeMirror-gutters{background:#091a2f;border-right:1px solid #17385e}
+#cmHost .CodeMirror-linenumber{color:#56708f}
+#cmHost .CodeMirror-cursor{border-left:2px solid #e2ecf8}
+#cmHost .CodeMirror-selected{background:#1d4470}
+#cmHost .CodeMirror-activeline-background{background:#0e2848}
+#cmHost .cm-keyword{color:#7dd3fc;font-weight:700}
+#cmHost .cm-string,#cmHost .cm-string-2{color:#86efac}
+#cmHost .cm-comment{color:#7f93ad;font-style:italic}
+#cmHost .cm-builtin,#cmHost .cm-def{color:#fcd34d}
+#cmHost .cm-number{color:#f9a8d4}
+#cmHost .cm-operator{color:#e2ecf8}
+#cmHost .cm-variable,#cmHost .cm-variable-2,#cmHost .cm-property{color:#e2ecf8}
+.py-outwrap{border-top:1px dashed #2b4a70;background:#071629}
+.py-outwrap .oh{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 0;font-family:CairoV,sans-serif;font-size:.78em;color:#a5f3fc}
+.py-out{margin:0;padding:4px 16px 14px;min-height:110px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#d1fae5;font-size:16px;line-height:1.6;font-family:Consolas,"Courier New",monospace}
+.py-out.has-err{color:#fde68a}
+.mcq-mode .py-win .py-tools #runBtn,.mcq-mode #cmHost,.mcq-mode .py-outwrap,.mcq-mode #resetBtn,.mcq-mode #clearBtn{display:none}
+.mcq-mode .py-win .py-tools{display:none}
+.mcq-mode .py-win{display:none}
+/* التغذية الراجعة */
+.py-fb{border-radius:16px;padding:12px 16px;font-size:.9em}
+.py-fb.ok{background:#e8f8ef;border:2px solid var(--ok);color:#0b5d34}
+.py-fb.bad{background:#fdecec;border:2px solid var(--bad);color:#7f1d1d}
+.py-fb details{margin-top:4px}
+.py-fb summary{cursor:pointer;font-weight:800}
+.py-case{margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px;color:var(--ink);border:1px solid var(--line)}
+.py-case .ch{font-weight:800}
+.py-case.ok .ch{color:var(--ok)}.py-case.bad .ch{color:var(--bad)}
+.py-case code{font-family:Consolas,"Courier New",monospace;background:var(--sky);border-radius:6px;padding:0 6px}
+.py-case .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.py-case small{color:var(--muted);font-weight:700}
+.py-case pre{margin:2px 0 0;direction:ltr;text-align:left;background:#0b1e36;color:#d1fae5;border-radius:10px;padding:8px 10px;font-family:Consolas,"Courier New",monospace;font-size:14px;white-space:pre-wrap;min-height:36px}
+.py-case pre .err{display:block;color:#fca5a5}
+/* نافذة الإدخال */
+.py-dlg{position:fixed;inset:0;background:rgba(6,38,74,.55);z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:16px}
+.py-dlg[hidden]{display:none}
+.py-dlg-box{width:min(460px,100%);background:#0b1e36;color:#e2ecf8;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);font-family:CairoV,Tajawal,sans-serif}
+.py-dlg-h{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#0e2848}
+.py-dlg-h b{margin-inline-start:8px;color:#a5f3fc;font-size:.9em}
+.py-dlg-p{display:block;direction:ltr;text-align:left;padding:14px 16px 4px;font-family:Consolas,"Courier New",monospace;color:#d1fae5;font-size:16px;white-space:pre-wrap}
+.py-dlg input{display:block;width:calc(100% - 32px);margin:4px 16px 10px;padding:10px 12px;border-radius:10px;border:2px solid #2b4a70;background:#071629;color:#fff;font-family:Consolas,"Courier New",monospace;font-size:17px;direction:ltr;text-align:left}
+.py-dlg input:focus{outline:none;border-color:var(--cyan2)}
+.py-dlg-a{display:flex;gap:8px;padding:0 16px 14px}
+@media (max-width:980px){.py-layout{grid-template-columns:1fr}.py-list{max-height:300px}}
+@media (max-width:700px){
+ .py-main{padding:10px 8px 20px}.py-hero{padding:14px 16px;border-radius:18px}.py-hero h1{font-size:1.45em}
+ .py-case .cmp{grid-template-columns:1fr}
+ #cmHost .CodeMirror{font-size:15px;min-height:220px}#cmHost .CodeMirror-scroll{min-height:220px}
+ .py-out{font-size:14px}
+ .tb{padding:6px 12px;font-size:.8em}
+ .py-task-h .pg{margin-inline-start:0}
+}
+/* زر بوابة ثانوية سلوى على اليمين في صفحة المحرر حتى لا يغطي الكود أو المخرجات (تبدأ من اليسار) */
+.py-page .salwa-portal-back{left:auto!important;right:12px!important}
+@media (max-width:980px){.py-layout{display:flex;flex-direction:column}.py-work{order:1;width:100%}.py-side{order:2;width:100%}.py-list{max-height:340px}}
+.py-list[hidden]{display:none!important}

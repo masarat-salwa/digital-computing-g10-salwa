@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="محرر بايثون — الحوسبة الرقمية DC101، ثانوية سلوى نظام المسارات. اكتب برامج Python وشغّلها داخل المتصفح دون اتصال.">
+<link rel="icon" href="data:,">
+<title>محرر بايثون — الحوسبة الرقمية DC101 | ثانوية سلوى</title>
+<link rel="stylesheet" href="css/style.css?v=20261217py">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="css/python.css?v=20261217py">
+</head>
+<body class="py-page">
+<header class="topbar">
+  <a class="brand" href="index.html#home"><img class="logo" src="assets/img/logo.png" alt="شعار ثانوية سلوى"><span class="brand-text"><b>الحوسبة الرقمية</b><span>DC101 · مرحلة تأسيسية مشتركة · ثانوية سلوى — نظام المسارات · قسم الحوسبة الرقمية</span></span></a>
+  <nav class="nav-pills" id="nav">
+    <a href="index.html#home">الرئيسية</a><a href="index.html#lessons">الدروس</a><a href="index.html#lab">المختبر الافتراضي</a><a href="python.html" class="active" aria-current="page">محرر بايثون</a><a href="index.html#games">الألعاب</a><a href="index.html#bank">بنك الأسئلة</a><a href="index.html#book">الكتاب</a>
+  </nav>
+</header>
+<main class="py-main">
+  <section class="py-hero">
+    <div>
+      <div class="kick">الوحدة الثانية · المعالجة الرقمية (برمجة Python)</div>
+      <h1>محرر <span class="acc">بايثون</span> <code dir="ltr">Python 3</code></h1>
+      <p>اكتب التعليمات البرمجية وشغّلها مباشرة داخل المتصفح، وحمّل أمثلة من الكتاب أو حلّ التمارين واعرف النتيجة فوراً. يعمل دون اتصال بعد فتح الموقع مرة واحدة.</p>
+    </div>
+  </section>
+  <div class="py-layout">
+    <aside class="py-side">
+      <div class="py-tabs" role="tablist">
+        <button type="button" class="py-tab active" data-tab="ex" role="tab" aria-selected="true">أمثلة من الكتاب</button>
+        <button type="button" class="py-tab" data-tab="xs" role="tab" aria-selected="false">التمارين</button>
+      </div>
+      <div class="py-list" id="exList"></div>
+      <div class="py-list" id="xsList" hidden></div>
+      <div class="py-score" id="score"></div>
+    </aside>
+    <section class="py-work">
+      <div class="py-task" id="taskBox"></div>
+      <div class="py-editor" id="editorPane">
+        <div class="py-win">
+          <div class="bar"><i></i><i></i><i></i><span class="cap" dir="ltr" id="fileName">example_1.py</span></div>
+          <div class="py-tools">
+            <button type="button" class="tb run" id="runBtn">▶ تشغيل</button>
+            <button type="button" class="tb check" id="checkBtn" hidden>✔ تحقق من الحل</button>
+            <button type="button" class="tb" id="resetBtn">↺ إعادة المثال</button>
+            <button type="button" class="tb" id="clearBtn">⌫ مسح</button>
+            <span class="py-status" id="status" role="status"></span>
+          </div>
+          <div id="cmHost" dir="ltr"></div>
+          <div class="py-outwrap">
+            <div class="oh"><b dir="ltr">Program output</b><span>المخرجات</span></div>
+            <pre class="py-out" id="out" dir="ltr" aria-live="polite"></pre>
+          </div>
+        </div>
+      </div>
+      <div class="py-fb" id="fb" hidden role="status"></div>
+    </section>
+  </div>
+</main>
+<div class="py-dlg" id="inDlg" hidden role="dialog" aria-modal="true" aria-labelledby="inTitle">
+  <div class="py-dlg-box">
+    <div class="py-dlg-h"><i></i><i></i><i></i><b id="inTitle">إدخال — input()</b></div>
+    <label for="inVal" class="py-dlg-p" dir="ltr" id="inPrompt"></label>
+    <input type="text" id="inVal" dir="ltr" autocomplete="off" spellcheck="false">
+    <div class="py-dlg-a"><button type="button" class="tb run" id="inOk">موافق</button><button type="button" class="tb" id="inCancel">إلغاء</button></div>
+  </div>
+</div>
+<footer class="site-footer"><img src="assets/img/logo.png" alt=""><span>ثانوية سلوى — نظام المسارات</span><span>قسم الحوسبة الرقمية</span><span>المديرة: أ. شريفة عبدالعزيز سعود الصقر</span><span>المديرات المساعدات: أ. إيمان عبدالوهاب جاسم عبدالله / أ. معالي عواد حربي الحيص</span><span>إعداد: أ. بروج م. شعيب</span>
+<!-- salwa-disclaimer --><p class="salwa-disclaimer" dir="rtl" lang="ar" style="margin:14px auto 0;max-width:760px;padding:12px 16px 72px;text-align:center;font-size:13px;line-height:1.9;opacity:.88">تنويه: هذا الموقع مكتبة تفاعلية مساندة للتعلم، ولا يحل محل الكتب الدراسية الأساسية ولا مكتبة الوزارة الرسمية. المرجع المعتمد للمحتوى والمنهج هو الكتاب المدرسي ومنصات الوزارة الرسمية.</p>
+</footer>
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/python.js"></script>
+<script src="vendor/skulpt/skulpt.min.js"></script>
+<script src="vendor/skulpt/skulpt-stdlib.js"></script>
+<script src="js/python_data.js?v=20261217py"></script>
+<script src="js/python_editor.js?v=20261217py"></script>
+<!-- salwa-portal-back -->
+<style>.salwa-portal-back{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;background:#9d1c57;color:#fff!important;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none!important;border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}.salwa-portal-back:hover,.salwa-portal-back:focus-visible{background:#7c1445;outline:3px solid #f3b8d2;outline-offset:2px}@media print{.salwa-portal-back{display:none!important}}</style>
+<a class="salwa-portal-back" href="https://masarat-salwa.github.io/" aria-label="العودة إلى بوابة ثانوية سلوى"><span aria-hidden="true">⌂</span> بوابة ثانوية سلوى</a>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+<script src="privacy.js?v=20261216pv" defer></script>
+</body>
+</html>

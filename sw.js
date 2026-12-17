@@ -1,8 +1,8 @@
-const CACHE='digital-dc101-v4';
-const CORE=['privacy.html', 'privacy.js', './', 'assets/img/logo.png', 'css/style.css', 'fonts/Cairo.ttf', 'fonts/Changa.ttf', 'fonts/Tajawal-Bold.ttf', 'fonts/Tajawal-Medium.ttf', 'fonts/Tajawal-Regular.ttf', 'index.html', 'js/app.js', 'js/code.js', 'js/data.js', 'js/engine.js', 'js/lab.js', 'js/lessons_u1.js', 'js/lessons_u2u3.js', 'js/mobile-foot.js'];
+const CACHE='digital-dc101-v5';
+const CORE=['privacy.html', 'privacy.js', './', 'assets/img/logo.png', 'css/style.css', 'fonts/Cairo.ttf', 'fonts/Changa.ttf', 'fonts/Tajawal-Bold.ttf', 'fonts/Tajawal-Medium.ttf', 'fonts/Tajawal-Regular.ttf', 'index.html', 'js/app.js', 'js/code.js', 'js/data.js', 'js/engine.js', 'js/lab.js', 'js/lessons_u1.js', 'js/lessons_u2u3.js', 'js/mobile-foot.js', 'python.html', 'css/python.css', 'js/python_data.js', 'js/python_editor.js', 'vendor/codemirror/codemirror.css', 'vendor/codemirror/codemirror.js', 'vendor/codemirror/python.js', 'vendor/skulpt/skulpt.min.js', 'vendor/skulpt/skulpt-stdlib.js'];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-if(r.mode==="navigate"){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match("./"))));return}
+if(r.mode==="navigate"){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>m||caches.match("./"))));return}
 if(r.headers.has("range")){e.respondWith(caches.match(r.url).then(m=>{if(m)return m;fetch(r.url).then(res=>{if(res.ok&&res.status===200)caches.open(CACHE).then(c=>c.put(r.url,res))}).catch(()=>{});return fetch(r)}));return}
-e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&res.status===200){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})))});
+e.respondWith(caches.match(r).then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>m||fetch(r).then(res=>{if(res.ok&&res.status===200){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})))});
